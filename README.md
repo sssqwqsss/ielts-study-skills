@@ -21,12 +21,12 @@
 
 ## 2. 样页预览
 
-| 阅读 · 句子填空 | 口语 · Part 1 |
+| 方法与规则页 · 口语 Part 1 | 题目与复盘修订页 · 阅读复盘 |
 | --- | --- |
-| [![原创阅读示例第 1 页，按时间区分两次借用](docs/assets/reading-r01.png)](docs/assets/reading-r01.png) | [![口语笔记第 1 页，展示回应、扩展和组织方法](docs/assets/speaking-part1.png)](docs/assets/speaking-part1.png) |
-| 原创 R01 第 1 页。沿〔1〕找出 morning 对应的证据。 | 口语 P05–P06 第 1 页。对照开篇提示和答题结构表。 |
+| [![口语笔记第 1 页，展示回应、扩展和组织方法](docs/assets/speaking-part1.png)](docs/assets/speaking-part1.png) | [![阅读复盘第 1 页，展示题面高亮、原文定位、错答核对与逐题修订](docs/assets/reading-review.png)](docs/assets/reading-review.png) |
+| 课程方法页（口语 P05–P06 第 1 页）：开篇原则、配色规则与答题结构表。 | 具体复盘页（原创阅读复盘第 1 页）：原题、原文同号定位、错答核对与逐题修订。 |
 
-点击图片可放大。两图均来自 DOCX 的实际渲染，口语页受[第三方内容边界](THIRD_PARTY.md)约束。
+点击图片可放大。两图均来自 DOCX 实际渲染，口语页受[第三方内容边界](THIRD_PARTY.md)约束。
 
 ## 3. 现成四科笔记（共 38 份）
 

@@ -47,7 +47,7 @@
 
 典型流程很简单：**在爱听写等公开练习网站完成做题（或录好口语音频）→ 让 AI 助手授权只读抓取结果页（或转写录音、手工粘贴材料）→ 自动按四科规则生成可批注的定制复盘 DOCX**。首次使用直接把 [Agent 自动接入指南](docs/agent-setup.md) 发给助手即可完成接入。
 
-相比常见以资料导航、通用提示词或固定模板打分为主的公开雅思仓库，本项目复盘模块的特点在于**高度可自定义**：全部规则均为纯 Markdown 文件（[共同契约](.agents/skills/_shared/review-contract.md) + 写作 [ielts-writing-revision](.agents/skills/ielts-writing-revision/SKILL.md) / 阅读 [ielts-reading-review](.agents/skills/ielts-reading-review/SKILL.md) / 听力 [ielts-listening-review](.agents/skills/ielts-listening-review/SKILL.md) / 口语 [ielts-speaking-review](.agents/skills/ielts-speaking-review/SKILL.md)），可自由调整复盘顺序、颜色标注与课程体系，侧重在原题原稿上做原位对照，并独立复核平台 AI 纠错中的误判（不盲信机器估分）。配套[基线与错题模板](templates/error-log/README.md)，原创写/读复盘示例见 [复盘验收记录](docs/b2-review-skills-todo.md)。
+相比常见以资料导航、通用提示词或固定模板打分为主的公开雅思仓库，本项目复盘模块的特点在于**高度可自定义**：全部规则均为纯 Markdown 文件（[共同契约](.agents/skills/_shared/review-contract.md) + 写作 [ielts-writing-revision](.agents/skills/ielts-writing-revision/SKILL.md) / 阅读 [ielts-reading-review](.agents/skills/ielts-reading-review/SKILL.md) / 听力 [ielts-listening-review](.agents/skills/ielts-listening-review/SKILL.md) / 口语 [ielts-speaking-review](.agents/skills/ielts-speaking-review/SKILL.md)），可自由调整复盘顺序、颜色标注与课程体系，侧重在原题原稿上做原位对照，并独立复核平台 AI 纠错中的误判（不盲信机器估分）。配套[基线与错题模板](templates/error-log/README.md)，原创写/读复盘示例见 [复盘示例说明](docs/review-examples.md)。
 
 ## 6. 工作流程
 

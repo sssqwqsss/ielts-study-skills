@@ -29,11 +29,11 @@ py -3.12 -m venv .venv
 从 [config.example.toml](../config.example.toml) 复制一份 `config.local.toml`。已有本地配置时只修改必要字段。相对工作区以配置文件位置为起点，输出与缓存相对工作区。`output_dir` 是交给助手的输出约定，生成器以实际命令参数为准。缓存含完整输入副本、PDF、PNG、工具路径及指纹，应与输入采用相同保护措施。
 
 - **通用模式**　安装 LibreOffice 和 Poppler，确认 `soffice`、`pdfinfo`、`pdftoppm` 可用。Windows 可以把 `command` 第一项替换为本机 `soffice.com` 的完整路径。脚本为每次转换创建独立 Office 配置，并用 pdf2image 按页输出。
-- **自定义模式**　仅使用本人信任的可执行程序。修改 `[renderer]` 中的三项如下，保留 `dpi = 160`。`document-mac` 是可选本地工具，未随仓库提供。Windows 也可使用适配同一输入输出约定的程序，路径含空格时保持为单个数组元素。
+- **自定义模式**　仅使用本人信任的可执行程序。修改 `[renderer]` 中的三项如下，保留 `dpi = 160`。下面示例中的 `custom-docx-renderer` 为占位命令名，请替换为你本机适配同一输入输出约定的渲染脚本或可执行文件（路径含空格时保持为单个数组元素）。
 
 ```toml
 profile = 'command'
-command = ['document-mac', 'render-docx', '{input}', '{output_dir}']
+command = ['custom-docx-renderer', 'render-docx', '{input}', '{output_dir}']
 version = '填写实际渲染器版本和固定输出参数'
 ```
 

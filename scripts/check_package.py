@@ -138,7 +138,7 @@ def check_review_text(text, label):
 def check_reviews(root):
     skills = root / '.agents/skills'
     contract = skills / '_shared/review-contract.md'
-    required = {contract, root / 'templates/error-log/README.md', root / 'docs/b2-review-skills-todo.md',
+    required = {contract, root / 'templates/error-log/README.md', root / 'docs/review-examples.md',
                 root / REVIEWS / 'build.py'}
     folders = [contract.parent, root / 'templates', root / REVIEWS]
     for name, refs in REVIEW_REFS.items():

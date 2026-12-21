@@ -13,5 +13,5 @@ dpi = 160
 # identity_files = []             # 外部转换组件，可按文件指纹识别变化
 # 自定义入口请替换上面的 profile 和 command，并注明引擎版本。
 # profile = 'command'
-# command = ['document-mac', 'render-docx', '{input}', '{output_dir}']
+# command = ['custom-docx-renderer', 'render-docx', '{input}', '{output_dir}']
 # version = '填写实际引擎版本和输出参数'

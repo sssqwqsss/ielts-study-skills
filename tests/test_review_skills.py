@@ -146,6 +146,49 @@ class ReviewTests(unittest.TestCase):
         self.assertNotIn('June', contents(doc))
         self.assertNotIn('175 秒', contents(doc))
 
+    def test_speaking_audio_routes(self):
+        skills = checks.ROOT / '.agents/skills'
+        speaking = skills / 'ielts-speaking-review'
+        main = speaking / 'SKILL.md'
+        setup = checks.ROOT / 'docs/agent-setup.md'
+        for path in (main, skills / '_shared/review-contract.md', setup):
+            text = path.read_text(encoding='utf-8')
+            with self.subTest(path=path):
+                self.assertRegex(text, r'优先.*原生音频|原生音频优先')
+                self.assertRegex(text, r'仅有文字.*不评发音.*不计算.*总分')
+                self.assertNotIn('只有明确授权本地转写时才处理指定录音', text)
+        entry = main.read_text(encoding='utf-8')
+        self.assertRegex(entry, r'无需先安装.*Whisper')
+        self.assertIn('[听不清]', entry)
+        self.assertRegex(entry, r'可选量化.*词级时间戳')
+        for path in (main, setup, speaking / 'references/assessment-and-output.md'):
+            with self.subTest(path=path):
+                self.assertIn(speaking / 'scripts/analyze_whisper_json.py',
+                              checks.markdown_links(path, checks.ROOT))
+
+    def test_speaking_evidence_limits(self):
+        refs = checks.ROOT / '.agents/skills/ielts-speaking-review/references'
+        for name in ('assessment-and-output', 'live-mock', 'benchmark-calibration'):
+            text = (refs / f'{name}.md').read_text(encoding='utf-8')
+            with self.subTest(name=name):
+                self.assertRegex(text, r'(?:未听到原声|仅有实时文字).*不评 PR.*不计算总分')
+        assessment = (refs / 'assessment-and-output.md').read_text(encoding='utf-8')
+        self.assertRegex(assessment, r'完整覆盖 Part 1—3.*四项均可评')
+        self.assertRegex(assessment, r'排除考官提问.*保留同轮内部停顿')
+        live = (refs / 'live-mock.md').read_text(encoding='utf-8')
+        self.assertRegex(live, r'无已核验逐字转写.*会话交接.*不做逐句')
+
+    def test_whisper_segment_times_do_not_imply_word_timing(self):
+        module = runpy.run_path(str(checks.ROOT / '.agents/skills/ielts-speaking-review/scripts/analyze_whisper_json.py'))
+        path = self.root / 'segments.json'
+        segments = [{'start': 0, 'end': 1, 'text': 'I think'},
+                    {'start': 5, 'end': 7, 'text': 'it helps.'}]
+        path.write_text(json.dumps({'segments': segments}), encoding='utf-8')
+        result = module['summarize'](path)
+        self.assertIsNone(result['speech_rate_wpm'])
+        self.assertIsNone(result['articulation_proxy_wpm'])
+        self.assertEqual(result['longest_pauses'], [])
+
     def test_whisper_json_only(self):
         module = runpy.run_path(str(checks.ROOT / '.agents/skills/ielts-speaking-review/scripts/analyze_whisper_json.py'))
         path = self.root / '模拟 输入.json'

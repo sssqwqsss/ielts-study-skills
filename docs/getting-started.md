@@ -2,15 +2,26 @@
 
 只读笔记时直接打开[课程索引](../notes/README.md)。需要批注时先把选定文件另存到自己的工作区。以下命令均从仓库根目录运行。
 
+## 用一段录音做口语复盘
+
+在能读取本仓库的助手中，先确认录音可以交给当前服务处理，再附上原题和本次回答的录音。把下面的 Part 和题目换成自己的即可。
+
+> 请用 `ielts-speaking-review` 复盘这道 Part 1 题。原题是「Do you enjoy cooking?」。允许当前助手听取本次附件。只在对话中反馈，先看有没有影响流畅度的停顿或重启，再结合原话说明发音、重音或连读有没有影响理解，给我一个复说任务。听不清就标明，不要猜。若只能看到文字，请说明限制，不要另行上传或安装工具。
+
+当前客户端和模型支持原生音频时，无需预先转写。听不到声音时，可粘贴自己的回答或交 TXT/SRT，先检查思路、语法和用词。仅有文字不评发音、不计算总分，单个 Part 也不给总分。
+
+需要可批注的 DOCX 时，指定仓库外的私有输出目录并要求逐页检查。网页或本地转写、完整模考的可选语速与停顿统计见[接入指南](agent-setup.md#3-口语录音复盘)。
+
 ## 复现原创示例
 
-准备 Python 3.12 或更高版本。若系统的 Python 入口不同，请使用已确认版本的解释器路径。已有项目虚拟环境时跳过创建步骤。
+仓库提供[依赖清单](../requirements.txt)，`.venv` 和本机配置由每台电脑单独创建。准备 Python 3.12 或更高版本。如果 `python3 --version` 已满足要求，可用 `python3` 替换下方的 `python3.12`。已有可用的项目虚拟环境时跳过创建步骤。
 
 **macOS 或 Linux**
 
 ```sh
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m pip check
 .venv/bin/python examples/synthetic/build.py ../ielts-workspace/outputs/R01.docx
 ```
 
@@ -19,6 +30,7 @@ python3.12 -m venv .venv
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip check
 .\.venv\Scripts\python.exe examples/synthetic/build.py ..\ielts-workspace\outputs\R01.docx
 ```
 
